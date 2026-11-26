@@ -2,6 +2,25 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
+<script>
+/* Idioma: si la página de Flint está en inglés, carga la versión en inglés.
+   Lo recibe por ?lang=en o preguntándole al sitio contenedor (postMessage). */
+(function(){
+  var EN = 'en/';
+  function ir(l){
+    if (String(l || '').slice(0,2).toLowerCase() !== 'en') return false;
+    var q = location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
+    location.replace(EN + q + location.hash);
+    return true;
+  }
+  var p = null; try { p = new URLSearchParams(location.search).get('lang'); } catch(e){}
+  if (p) { ir(p); return; }
+  var dentro = false; try { dentro = window.self !== window.top; } catch(e){ dentro = true; }
+  if (!dentro) return;
+  window.addEventListener('message', function(e){ if (e.data && typeof e.data === 'object' && e.data.flintLang) ir(e.data.flintLang); });
+  try { parent.postMessage({ flintLangRequest: true }, '*'); } catch(e){}
+})();
+</script>
 <meta name="robots" content="noindex">
 <meta name="googlebot" content="noindex, indexifembedded">
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
