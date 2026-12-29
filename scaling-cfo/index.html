@@ -191,7 +191,9 @@
   .q-num{font:500 14px/26px var(--font);color:var(--ink-muted);font-variant-numeric:tabular-nums}
   .likert{display:flex;justify-content:space-between;gap:4px;padding:4px;border-radius:var(--radius-pill);background:var(--surface-sunken)}
   .likert > div{position:relative}
-  .likert input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  /* z-index:1 mantiene el radio encima de su número: al presionar, el número se transforma y sin esto
+     pasaría al frente, el clic terminaría en otro elemento y la respuesta no se marcaría. */
+  .likert input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
   .likert label{
     display:grid;place-items:center;width:var(--size-target);height:var(--size-target);border-radius:50%;
     color:var(--ink-muted);font:500 16px/1 var(--font);font-variant-numeric:tabular-nums;user-select:none;

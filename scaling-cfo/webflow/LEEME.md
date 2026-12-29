@@ -22,7 +22,17 @@ puede reintentar: el reporte no se muestra hasta que el lead quedó registrado.
 
 ## Lo que hay en la página de Webflow
 
-1. Un bloque `main.scfo-diag` que contiene todo.
+0. Arriba y abajo, los componentes compartidos del sitio: `Nav Gray` y `Footer`.
+   Entre el menú y el diagnóstico va la portada `section.scfo-dh`, con el único
+   H1 de la página. La portada va FUERA de `main.scfo-diag`: el código del Embed
+   inserta el iframe como primer hijo de ese bloque, así que cualquier cosa que
+   se ponga dentro quedaría debajo del diagnóstico. El patrón de la portada son
+   tres SVG en los assets del sitio (`scfo-diagnostico-portada-escritorio`,
+   `-tableta`, `-movil`), hechos con el generador del design system. En
+   escritorio y tableta el fondo va anclado al 50% y al 65% para que la cadena
+   nunca quede detrás del texto.
+1. Un bloque `main.scfo-diag` (fondo `#171e36`, igual que la pantalla) que
+   contiene el diagnóstico y el formulario.
 2. Un Form Block llamado `Leads Diagnóstico Financiero` dentro de
    `div.scfo-relevo`, con estos campos (el nombre exacto importa):
    `Nombre`, `Cargo`, `Empresa`, `Número de empleados`, `Correo`, `Teléfono`,
