@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=1280">
+<title>Diagnóstico de Madurez Financiera · Informe</title>
+<style>
+/* Informe del Diagnóstico de Madurez Financiera · Scaling CFO® by Flint Consulting®
+   Doce hojas de 1280 × 720 (16:9). Valores del design system de Scaling CFO:
+   tema Crema para las hojas de contenido, navy con la cadena de eslabones sólo
+   en portada y cierre. Sin sombras, sin degradados, sin transparencias. */
+@font-face{font-family:'Lexend';src:url('assets/lexend.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:block}
+
+:root{
+  --navy-900:#171e36; --navy-800:#1d2b49; --navy-950:#0f1423;
+  --lima-400:#c3ff6b; --azul-700:#18395a; --crema-50:#f8f7f1;
+  /* tema Crema (documentos) */
+  --surface:#f8f7f1; --surface-sunken:#eeede5; --surface-raised:#ffffff;
+  --ink:#171e36; --ink-muted:#5b6178; --accent:#c3ff6b; --accent-text:#18395a; --on-accent:#171e36;
+}
+.oscura{
+  --surface:#171e36; --surface-sunken:#0f1423; --surface-raised:#1d2b49;
+  --ink:#f8f7f1; --ink-muted:#a3a9bf; --accent-text:#c3ff6b;
+}
+
+@page{ size:13.333in 7.5in; margin:0 }
+/* Sin esto el navegador tira los fondos al imprimir y el informe sale en blanco. */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:1280px;background:#fff;font-family:'Lexend',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+
+.hoja{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--surface);color:var(--ink);page-break-after:always;break-after:page}
+.hoja:last-child{page-break-after:auto;break-after:auto}
+.fondo{position:absolute;inset:0}
+.fondo svg{width:100%;height:100%;display:block}
+
+/* marco de cada hoja */
+.m-logo{position:absolute;left:56px;top:44px;height:34px;width:auto}
+.m-etq{position:absolute;right:56px;top:52px;font-weight:400;font-size:13px;line-height:18px;color:var(--ink-muted);max-width:620px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-firma{position:absolute;left:56px;bottom:38px;font-weight:400;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.m-flint{position:absolute;right:56px;bottom:26px;height:40px;width:auto}
+.cuerpo{position:absolute;left:56px;right:56px;top:116px;bottom:92px}
+.sello{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.sello:empty{display:none}
+
+.ceja{font-weight:500;font-size:13px;line-height:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+h1,h2,h3{font-weight:600;color:var(--ink);text-wrap:balance}
+.acento{color:var(--accent-text)}
+.num{font-variant-numeric:tabular-nums}
+
+/* estado de un pilar: nunca va solo de color, siempre con su palabra y su número */
+.est{display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:9999px;font-weight:500;font-size:14px;line-height:1;white-space:nowrap}
+.est-fortaleza{background:var(--lima-400);color:var(--navy-900)}
+.est-funcional{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.est-prioridad{background:var(--ink);color:var(--surface)}
+
+/* ---------- 1 · portada y 12 · cierre ---------- */
+.pt-logo{position:absolute;left:56px;top:50px;height:42px;width:auto}
+.pt-cuerpo{position:absolute;left:56px;top:176px;width:520px}
+.pt-tit{font-size:60px;line-height:1.06;letter-spacing:-.025em;margin-top:16px}
+.pt-meta{margin-top:40px;font-size:18px;line-height:28px;color:var(--ink)}
+.pt-meta b{display:block;font-weight:600;font-size:22px;line-height:30px}
+.pt-meta span{color:var(--ink-muted)}
+.pt-firma{position:absolute;left:56px;bottom:44px;font-weight:400;font-size:13px;line-height:18px;color:var(--ink)}
+.pt-flint{position:absolute;left:56px;bottom:74px;height:48px;width:auto;margin-left:-8px}
+.ci-tit{font-size:44px;line-height:1.12;letter-spacing:-.02em;margin-top:16px}
+.ci-txt{margin-top:20px;font-size:17px;line-height:27px;color:var(--ink)}
+.ci-filas{margin-top:28px;display:grid;gap:8px;width:440px}
+.ci-fila{display:flex;align-items:center;gap:4px}
+.ci-marca{flex:none;width:40px;height:40px;border-radius:50%;background:var(--lima-400);color:var(--navy-900);display:grid;place-items:center;font-weight:900;font-size:16px;line-height:1}
+.ci-dato{flex:1;display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:9999px;background:var(--surface-raised);font-weight:500;font-size:16px}
+
+/* ---------- 2 · resultado general ---------- */
+.rg{display:grid;grid-template-columns:380px 1fr;column-gap:72px;align-items:start}
+.rg-num{font-weight:600;font-size:208px;line-height:.86;letter-spacing:-.045em;margin-top:14px}
+.rg-de{margin-top:10px;font-weight:400;font-size:18px;color:var(--ink-muted)}
+.rg-tit{font-size:44px;line-height:1.12;letter-spacing:-.02em;margin-top:12px}
+.rg-txt{margin-top:20px;font-size:17px;line-height:27px;max-width:640px}
+.escala{position:absolute;left:0;right:0;bottom:0}
+.escala-fila{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.tramo{height:48px;border-radius:9999px;background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:15px}
+.tramo.activo{background:var(--navy-900);color:var(--crema-50)}
+.escala-nom{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.escala-nom div{font-weight:400;font-size:13px;line-height:18px;color:var(--ink-muted);text-align:center;padding:0 12px}
+.escala-nom div.activo{color:var(--ink);font-weight:600}
+
+/* ---------- 3 · los seis pilares ---------- */
+.tit-hoja{font-size:36px;line-height:1.17;letter-spacing:-.015em}
+.sub-hoja{margin-top:8px;font-size:16px;line-height:24px;color:var(--ink-muted)}
+.filas{margin-top:26px;display:grid;gap:8px}
+.fila{display:grid;grid-template-columns:290px 1fr 76px 122px;align-items:center;column-gap:24px;height:56px;padding:0 12px 0 28px;border-radius:9999px;background:var(--surface-raised)}
+.fila-n{font-weight:500;font-size:17px}
+.barra{position:relative;height:12px;border-radius:9999px;background:var(--surface-sunken)}
+.barra i{position:absolute;left:0;top:0;bottom:0;border-radius:9999px;background:var(--navy-900)}
+.barra b{position:absolute;top:-5px;bottom:-5px;width:1.5px;background:var(--ink-muted)}
+.fila-p{font-weight:600;font-size:24px;text-align:right}
+.fila .est{justify-self:end}
+.nota-pie{margin-top:18px;font-weight:400;font-size:13px;line-height:18px;color:var(--ink-muted)}
+
+/* ---------- 4 · prioridades y fortalezas ---------- */
+.dos{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tarjeta{background:var(--surface-raised);border-radius:16px;padding:30px 32px;min-height:392px}
+.tarjeta h3{font-size:24px;line-height:30px;margin-top:6px}
+.items{margin-top:20px;display:grid;gap:16px}
+.item{display:grid;grid-template-columns:40px 1fr;column-gap:16px;align-items:start}
+.marca{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;line-height:1}
+.marca.oscuro{background:var(--navy-900);color:var(--crema-50)}
+.marca.lima{background:var(--lima-400);color:var(--navy-900)}
+.item-n{font-weight:600;font-size:17px;line-height:24px}
+.item-n span{font-weight:400;color:var(--ink-muted)}
+.item-t{font-size:15px;line-height:22px;margin-top:2px}
+.tarjeta .nota{margin-top:18px;font-size:15px;line-height:23px}
+.items + .nota{padding-top:16px;border-top:1.5px solid var(--surface-sunken)}
+
+/* ---------- 5 a 10 · una hoja por pilar ---------- */
+.pl{display:grid;grid-template-columns:400px 1fr;height:720px}
+.pl-izq{position:relative;background:var(--surface);color:var(--ink);padding:44px 48px}
+.pl-izq .logo{height:34px;width:auto;display:block}
+.pl-mid{position:absolute;left:48px;right:48px;top:190px}
+.pl-num{font-weight:600;font-size:150px;line-height:.86;letter-spacing:-.045em;margin-top:14px}
+.pl-de{margin:10px 0 20px;font-weight:400;font-size:16px;color:var(--ink-muted)}
+.pl-barra{position:relative;height:12px;border-radius:9999px;background:var(--surface-sunken);margin-top:34px}
+.pl-barra i{position:absolute;left:0;top:0;bottom:0;border-radius:9999px;background:var(--lima-400)}
+.pl-barra b{position:absolute;top:-5px;bottom:-5px;width:1.5px;background:var(--ink-muted)}
+.pl-esc{position:relative;height:18px;margin-top:10px;font-weight:400;font-size:12px;color:var(--ink-muted)}
+.pl-esc span{position:absolute;top:0;transform:translateX(-50%)}
+.pl-esc span:first-child{transform:none}
+.pl-esc span:last-child{transform:translateX(-100%)}
+.pl-pie{position:absolute;left:48px;bottom:38px;font-weight:400;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.pl-der{position:relative;padding:50px 56px 0 56px}
+.pl-tit{font-size:38px;line-height:1.14;letter-spacing:-.018em}
+.pl-def{margin-top:10px;font-size:17px;line-height:26px;color:var(--ink-muted)}
+.pl-k{margin-top:24px;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.resp{margin-top:10px;display:grid;gap:0}
+.resp-f{display:grid;grid-template-columns:1fr 150px;column-gap:28px;align-items:center;padding:11px 0;border-top:1.5px solid var(--surface-sunken)}
+.resp-f:first-child{border-top:0}
+.resp-q{font-size:14px;line-height:20px}
+.resp-v{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.puntos{display:flex;gap:3px}
+.puntos i{width:14px;height:10px;border-radius:9999px;background:var(--surface-sunken)}
+.puntos i.on{background:var(--navy-900)}
+.resp-n{font-weight:600;font-size:15px;width:38px;text-align:right}
+.caja{position:absolute;left:56px;right:56px;bottom:44px;background:var(--surface-raised);border-radius:16px;padding:18px 24px;display:grid;grid-template-columns:40px 1fr;column-gap:16px;align-items:center}
+.caja .k{font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.caja p{font-weight:500;font-size:17px;line-height:25px;margin-top:2px}
+
+/* ---------- 11 · cómo leer este diagnóstico ---------- */
+.met{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.met .tarjeta{min-height:0;padding:26px 30px}
+.met h3{font-size:20px;line-height:26px;margin:0 0 8px}
+.met p{font-size:15px;line-height:23px}
+.met ul{list-style:none;display:grid;gap:4px}
+.met li{display:grid;grid-template-columns:96px 1fr;font-size:15px;line-height:23px}
+.met li b{font-weight:600}
+
+@media print{ #pdf-aviso{display:none!important} }
+</style>
+</head>
+<body>
+<div id="informe"></div>
+
+<script src="../contenido.js"></script>
+<script src="assets/scfo-pattern.js"></script>
+<script>
+(function(){
+  /* Los datos llegan después del # de la liga (lo que va ahí nunca viaja al
+     servidor, así que no queda en ningún registro). Sin datos, se muestra una
+     maqueta con respuestas de ejemplo y un sello que lo dice. */
+  var D = { empresa:'Grupo Ejemplo, S.A. de C.V.', contacto:'Nombre del Contacto', cargo:'Director General',
+            fecha:new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),
+            r:'23412324543223243341', maqueta:true };
+  try {
+    if (location.hash.length > 1) {
+      var ext = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+      Object.keys(ext).forEach(function(k){ D[k] = ext[k]; });
+      if (ext.maqueta === undefined) D.maqueta = false;
+    }
+    if (!/^[1-5]{20}$/.test(String(D.r))) throw new Error('Respuestas incompletas');
+  } catch (e) {
+    document.body.innerHTML = '<p style="padding:60px;font:16px Arial">No se pudieron leer los datos del informe. Vuelve al diagnóstico y descárgalo de nuevo.</p>';
+    throw e;
+  }
+
+  var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var C = SCFO.calcular(String(D.r).split('').map(Number));
+  var L = SCFO.listas(C);
+  var SELLO = D.maqueta === false ? '' : 'Maqueta con datos de ejemplo';
+  var TOTAL = 12, n = 0;
+  var FIRMA = 'Scaling CFO® by Flint Consulting®';
+
+  function marco(titulo){
+    n++;
+    return '<div class="sello">' + SELLO + '</div>' +
+      '<img class="m-logo" src="assets/imagotipo-navy.png" alt="Scaling CFO">' +
+      '<div class="m-etq">' + esc(titulo) + ' · ' + esc(D.empresa) + '</div>' +
+      '<div class="m-firma">' + FIRMA + ' · ' + n + ' de ' + TOTAL + '</div>' +
+      '<img class="m-flint" src="assets/flint-consulting-navy.png" alt="Flint Consulting">';
+  }
+  function est(e){ return '<span class="est est-' + e.k + '">' + e.t + '</span>'; }
+  function cadena(){
+    return '<div class="fondo">' + ScalingCFOPattern.svg({ width:1280, height:720, chainFrom:.56 }) + '</div>';
+  }
+  var h = [];
+
+  /* ---- 1 · portada ---- */
+  n++;
+  h.push('<section class="hoja oscura">' + cadena() +
+    '<div class="sello">' + SELLO + '</div>' +
+    '<img class="pt-logo" src="assets/imagotipo-lima-blanco.png" alt="Scaling CFO">' +
+    '<div class="pt-cuerpo">' +
+      '<div class="ceja">Informe de resultados</div>' +
+      '<h1 class="pt-tit">Diagnóstico de <span class="acento">Madurez Financiera</span></h1>' +
+      '<div class="pt-meta"><b>' + esc(D.empresa) + '</b>' +
+        esc(D.contacto) + (D.cargo ? ', ' + esc(D.cargo) : '') + '<br><span>' + esc(D.fecha) + '</span></div>' +
+    '</div>' +
+    '<img class="pt-flint" src="assets/flint-consulting-crema.png" alt="Flint Consulting">' +
+    '<div class="pt-firma">' + FIRMA + '</div>' +
+  '</section>');
+
+  /* ---- 2 · resultado general ---- */
+  var RANGOS = ['0 a 24', '25 a 49', '50 a 74', '75 a 100'];
+  var niveles = SCFO.NIVELES.slice().reverse();   /* de menor a mayor */
+  var activo = niveles.indexOf(C.nivel);
+  h.push('<section class="hoja">' + marco('Resultado general') + '<div class="cuerpo">' +
+    '<div class="rg">' +
+      '<div><div class="ceja">Calificación general</div>' +
+        '<div class="rg-num num">' + C.total + '</div><div class="rg-de">de 100</div></div>' +
+      '<div><div class="ceja">Tu nivel: ' + esc(C.nivel.nombre) + '</div>' +
+        '<h2 class="rg-tit">' + esc(C.nivel.a) + ' <span class="acento">' + esc(C.nivel.b) + '</span></h2>' +
+        '<p class="rg-txt">' + esc(C.nivel.resumen) + '</p></div>' +
+    '</div>' +
+    '<div class="escala"><div class="ceja">Dónde quedas en la escala</div>' +
+      '<div class="escala-fila">' + RANGOS.map(function(r, i){
+        return '<div class="tramo num' + (i === activo ? ' activo' : '') + '">' + r + '</div>'; }).join('') + '</div>' +
+      '<div class="escala-nom">' + niveles.map(function(v, i){
+        return '<div' + (i === activo ? ' class="activo"' : '') + '>' + esc(v.nombre) + '</div>'; }).join('') + '</div>' +
+    '</div>' +
+  '</div></section>');
+
+  /* ---- 3 · los seis pilares ---- */
+  h.push('<section class="hoja">' + marco('Los seis pilares') + '<div class="cuerpo">' +
+    '<h2 class="tit-hoja">Tu calificación, <span class="acento">pilar por pilar</span></h2>' +
+    '<p class="sub-hoja">Cada pilar va de 0 a 100 y pesa lo mismo en tu calificación general.</p>' +
+    '<div class="filas">' + C.pilares.map(function(p){
+      return '<div class="fila"><div class="fila-n">' + esc(p.n) + '</div>' +
+        '<div class="barra"><i style="width:' + Math.max(2, p.p) + '%"></i><b style="left:50%"></b><b style="left:75%"></b></div>' +
+        '<div class="fila-p num">' + p.p + '</div>' + est(p.estado) + '</div>'; }).join('') + '</div>' +
+    '<p class="nota-pie">Las dos marcas de cada barra son los cortes: 50 y 75. Prioridad por debajo de 50, funcional de 50 a 74, fortaleza de 75 en adelante.</p>' +
+  '</div></section>');
+
+  /* ---- 4 · prioridades y fortalezas ---- */
+  function tarjeta(ceja, titulo, grupo, clase, signo){
+    return '<div class="tarjeta"><div class="ceja">' + ceja + '</div><h3>' + titulo + '</h3>' +
+      (grupo.items.length ? '<div class="items">' + grupo.items.map(function(it, i){
+        return '<div class="item"><div class="marca ' + clase + ' num">' + (signo || (i + 1)) + '</div><div>' +
+          '<div class="item-n">' + esc(it.n) + ' <span class="num">· ' + it.p + ' de 100</span></div>' +
+          '<div class="item-t">' + esc(it.texto) + '</div></div></div>'; }).join('') + '</div>' : '') +
+      (grupo.nota ? '<p class="nota">' + esc(grupo.nota) + '</p>' : '') + '</div>';
+  }
+  h.push('<section class="hoja">' + marco('Prioridades y fortalezas') + '<div class="cuerpo">' +
+    '<h2 class="tit-hoja">Por dónde empezar <span class="acento">y sobre qué construir</span></h2>' +
+    '<div class="dos">' +
+      tarjeta('Prioridades', 'Pilares por debajo de 50', L.prioridades, 'oscuro') +
+      tarjeta('Fortalezas', 'Pilares de 75 en adelante', L.fortalezas, 'lima', '+') +
+    '</div></div></section>');
+
+  /* ---- 5 a 10 · una hoja por pilar ---- */
+  C.pilares.forEach(function(p, i){
+    n++;
+    var fuerte = p.estado.k === 'fortaleza';
+    h.push('<section class="hoja"><div class="sello">' + SELLO + '</div><div class="pl">' +
+      '<div class="pl-izq oscura">' +
+        '<img class="logo" src="assets/imagotipo-lima-blanco.png" alt="Scaling CFO">' +
+        '<div class="pl-mid"><div class="ceja">Pilar ' + (i + 1) + ' de 6</div>' +
+          '<div class="pl-num num">' + p.p + '</div><div class="pl-de">de 100</div>' + est(p.estado) +
+          '<div class="pl-barra"><i style="width:' + Math.max(2, p.p) + '%"></i><b style="left:50%"></b><b style="left:75%"></b></div>' +
+          '<div class="pl-esc num"><span style="left:0">0</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div>' +
+        '</div>' +
+        '<div class="pl-pie">' + FIRMA + ' · ' + n + ' de ' + TOTAL + '</div>' +
+      '</div>' +
+      '<div class="pl-der">' +
+        '<h2 class="pl-tit">' + esc(p.n) + '</h2>' +
+        '<p class="pl-def">' + esc(p.d) + ' ' + esc(p.estado.lectura) + '</p>' +
+        '<div class="pl-k">Lo que respondiste, del 1 al 5</div>' +
+        '<div class="resp">' + p.q.map(function(q, j){
+          var v = p.r[j], pts = '';
+          for (var k = 1; k <= 5; k++) pts += '<i' + (k <= v ? ' class="on"' : '') + '></i>';
+          return '<div class="resp-f"><div class="resp-q">' + esc(q) + '</div>' +
+            '<div class="resp-v"><div class="puntos">' + pts + '</div><div class="resp-n num">' + v + ' / 5</div></div></div>'; }).join('') + '</div>' +
+        '<div class="caja"><div class="marca ' + (fuerte ? 'lima' : 'oscuro') + '">' + (fuerte ? '+' : '→') + '</div><div>' +
+          '<div class="k">' + (fuerte ? 'Cómo sostenerlo' : 'Por dónde empezar') + '</div>' +
+          '<p>' + esc(fuerte ? p.sosten : p.mejora) + '</p></div></div>' +
+      '</div></div></section>');
+  });
+
+  /* ---- 11 · cómo leer este diagnóstico ---- */
+  h.push('<section class="hoja">' + marco('Cómo leer este diagnóstico') + '<div class="cuerpo">' +
+    '<h2 class="tit-hoja">Qué mide este diagnóstico <span class="acento">y qué no</span></h2>' +
+    '<div class="met">' +
+      '<div class="tarjeta"><h3>Qué mide</h3><p>20 afirmaciones sobre cómo se manejan hoy las finanzas de tu empresa, agrupadas en seis pilares. Tú calificaste cada una del 1 (débil) al 5 (excelente).</p></div>' +
+      '<div class="tarjeta"><h3>Cómo se calcula</h3><p>Cada pilar se lleva a una escala de 0 a 100: al promedio de tus respuestas se le resta 1, se divide entre 4 y se multiplica por 100. La calificación general es el promedio simple de los seis pilares: todos pesan lo mismo.</p></div>' +
+      '<div class="tarjeta"><h3>Cómo se lee</h3><ul class="num">' + niveles.map(function(v, i){
+        return '<li><b>' + RANGOS[i] + '</b><span>' + esc(v.nombre) + '</span></li>'; }).join('') + '</ul></div>' +
+      '<div class="tarjeta"><h3>Qué no es</h3><p>Es una autoevaluación: refleja tu percepción, no una revisión de tus estados financieros ni de tus procesos. No es una auditoría, un dictamen ni una opinión profesional sobre tu empresa. Sirve para ubicar por dónde empezar la conversación.</p></div>' +
+    '</div></div></section>');
+
+  /* ---- 12 · cierre ---- */
+  n++;
+  h.push('<section class="hoja oscura">' + cadena() +
+    '<div class="sello">' + SELLO + '</div>' +
+    '<img class="pt-logo" src="assets/imagotipo-lima-blanco.png" alt="Scaling CFO">' +
+    '<div class="pt-cuerpo" style="top:150px">' +
+      '<div class="ceja">Siguiente paso</div>' +
+      '<h2 class="ci-tit">' + esc(C.nivel.ctaA) + ' <span class="acento">' + esc(C.nivel.ctaB) + '</span></h2>' +
+      '<p class="ci-txt">' + esc(C.nivel.cta) + '</p>' +
+      '<div class="ci-filas">' +
+        '<div class="ci-fila"><div class="ci-marca">+</div><div class="ci-dato num">+52 81 1351 8242</div></div>' +
+        '<div class="ci-fila"><div class="ci-marca">+</div><div class="ci-dato">connect@flintconsulting.mx</div></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="pt-firma">' + FIRMA + ' · ' + n + ' de ' + TOTAL + '</div>' +
+  '</section>');
+
+  document.getElementById('informe').innerHTML = h.join('');
+  document.title = 'Diagnóstico de Madurez Financiera · ' + D.empresa;
+
+  /* ---- PDF ----
+     Se arma aquí mismo, hoja por hoja, en 1280 × 720 horizontal. No se usa
+     window.print(): en Windows el diálogo ignora @page y voltea el informe a
+     carta vertical. Si las librerías no cargan, queda print() de respaldo. */
+  function cargar(src){ return new Promise(function(ok, mal){
+    var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); }); }
+  function avisar(t){
+    var a = document.getElementById('pdf-aviso');
+    if (!a){ a = document.createElement('div'); a.id = 'pdf-aviso';
+      a.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;' +
+        'background:#171e36;color:#f8f7f1;font:500 18px/1.4 Lexend,system-ui,sans-serif;text-align:center;padding:24px';
+      document.body.appendChild(a); }
+    a.textContent = t; a.style.display = t ? 'flex' : 'none';
+  }
+  function generarPDF(){
+    avisar('Generando tu informe en PDF…');
+    Promise.all([
+      cargar('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),
+      cargar('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')
+    ]).then(function(){
+      var hojas = [].slice.call(document.querySelectorAll('.hoja'));
+      var pdf = new window.jspdf.jsPDF({ orientation:'landscape', unit:'px', format:[1280,720], hotfixes:['px_scaling'], compress:true });
+      var i = 0;
+      function sig(){
+        if (i >= hojas.length){
+          var nom = 'Diagnóstico de Madurez Financiera' +
+            (D.empresa ? ' - ' + String(D.empresa).replace(/[\\/:*?"<>|]/g, '') : '') + '.pdf';
+          pdf.save(nom); avisar(''); return;
+        }
+        avisar('Generando tu informe en PDF… ' + (i + 1) + ' de ' + hojas.length);
+        window.html2canvas(hojas[i], { scale:2, width:1280, height:720, backgroundColor:null, useCORS:true, logging:false,
+          windowWidth:1280, scrollX:0, scrollY:-window.scrollY }).then(function(c){
+          if (i > 0) pdf.addPage([1280,720], 'landscape');
+          pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 1280, 720, undefined, 'FAST');
+          i++; sig();
+        }).catch(respaldo);
+      }
+      sig();
+    }).catch(respaldo);
+  }
+  function respaldo(){ avisar(''); window.print(); }
+  window.SCFO_generarPDF = generarPDF;
+  if (/[?&]print=1/.test(location.search)) {
+    var listo = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    window.addEventListener('load', function(){ listo.then(function(){ setTimeout(generarPDF, 300); }); });
+  }
+})();
+</script>
+</body>
+</html>
