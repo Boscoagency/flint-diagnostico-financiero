@@ -146,6 +146,7 @@
   #progress-label.is-start::after{content:'';width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-2px)}
   /* Embebido en flintconsulting.mx: el hero vive en la página de Webflow */
   html.embedded .hero, html.embedded .nav-spacer{display:none}
+  html.embedded body{min-height:0}
   html.embedded .container{padding-top:24px}
   html.embedded .progress-shell{position:relative;top:auto;will-change:transform}
   html.embedded .progress-shell.is-stuck{background:#fff;box-shadow:0 10px 24px -18px rgba(0,0,0,.35);margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px}
@@ -1212,7 +1213,12 @@ document.getElementById('restart-btn').addEventListener('click', () => {
    Informa la altura del contenido al sitio contenedor para evitar scrollbars
    internas y cortes, y pide subir al inicio en cada cambio de pantalla. */
 function postHeight(){
-  try { parent.postMessage({ flintDiagnosticoHeight: document.documentElement.scrollHeight }, '*'); } catch(e){}
+  /* Embebido se mide el body: la altura del documento nunca baja de la del iframe,
+     y el marco se quedaba con el alto del cuestionario al mostrar el reporte. */
+  var alto = document.documentElement.classList.contains('embedded')
+    ? Math.ceil(document.body.getBoundingClientRect().height)
+    : document.documentElement.scrollHeight;
+  try { parent.postMessage({ flintDiagnosticoHeight: alto }, '*'); } catch(e){}
 }
 function flintGoTop(){
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){}
